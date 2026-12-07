@@ -1,8 +1,5 @@
 
 
-
-Icono de HTML
-index
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth"><head>
   <meta charset="UTF-8">
@@ -970,7 +967,11 @@ index
         </button>
         <button id="admin-save-local-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 cursor-pointer">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="save" class="lucide lucide-save w-3.5 h-3.5"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg>
-          Guardar
+          Guardar y Publicar
+        </button>
+        <button id="admin-open-cloud-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-sky-700 hover:bg-sky-600 text-white flex items-center gap-1.5 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="cloud" class="lucide lucide-cloud w-3.5 h-3.5"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
+          Nube
         </button>
         <button id="admin-export-html-btn" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-amberwood hover:bg-amberwoodDark text-white flex items-center gap-1.5 cursor-pointer">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" class="lucide lucide-download w-3.5 h-3.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
@@ -2786,6 +2787,75 @@ index
     </div>
   </div>
 
+
+  <!-- Modal Configuración Nube (Supabase) -->
+  <div id="admin-cloud-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-stone-200">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-sky-700">Publicación en Vivo</span>
+          <h3 class="text-lg font-bold text-ebony">Conexión a la Nube (Supabase)</h3>
+        </div>
+        <button id="admin-cloud-close" type="button" class="p-1.5 text-stone-500 hover:text-ebony rounded-lg hover:bg-stone-100 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-stone-600 leading-relaxed mb-4">
+        Conecta tu proyecto gratuito de Supabase para que cualquier cambio que guardes aquí se publique al instante para todos los visitantes (PC y celular), sin volver a descargar ni subir el <code class="px-1 py-0.5 bg-stone-100 rounded">index.html</code>.
+      </p>
+
+      <form id="admin-cloud-form" class="space-y-3.5">
+        <div>
+          <label for="cloud-supabase-url" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Supabase Project URL</label>
+          <input id="cloud-supabase-url" type="url" placeholder="https://tu-proyecto.supabase.co" class="w-full px-3.5 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-sky-600">
+        </div>
+        <div>
+          <label for="cloud-supabase-key" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Supabase Anon / Publishable Key</label>
+          <input id="cloud-supabase-key" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full px-3.5 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-sky-600">
+        </div>
+        <div>
+          <label for="cloud-site-id" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">ID del Sitio (para usar varios clientes en un mismo proyecto)</label>
+          <input id="cloud-site-id" type="text" value="guitarras_casas" placeholder="guitarras_casas" class="w-full px-3.5 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-sky-600">
+        </div>
+
+        <div id="admin-cloud-status" class="hidden p-3 rounded-lg text-xs"></div>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="submit" class="px-4 py-2 bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-colors cursor-pointer">
+            Guardar y Probar Conexión
+          </button>
+          <button id="admin-cloud-push-btn" type="button" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-colors cursor-pointer">
+            Subir Datos Actuales a la Nube
+          </button>
+        </div>
+      </form>
+
+      <div class="mt-5 pt-4 border-t border-stone-200">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-ebony uppercase tracking-wider">SQL inicial (ejecutar 1 vez en Supabase → SQL Editor)</span>
+          <button id="admin-cloud-copy-sql" type="button" class="px-2.5 py-1 text-[11px] font-semibold bg-stone-100 hover:bg-stone-200 text-stone-800 rounded cursor-pointer">
+            Copiar SQL
+          </button>
+        </div>
+        <pre id="admin-cloud-sql" class="p-3 bg-stone-900 text-stone-100 text-[11px] rounded-lg overflow-x-auto leading-relaxed">create table if not exists public.site_configs (
+  id text primary key,
+  data jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.site_configs enable row level security;
+
+create policy "Lectura publica" on public.site_configs for select using (true);
+create policy "Escritura publica" on public.site_configs for insert with check (true);
+create policy "Actualizacion publica" on public.site_configs for update using (true);</pre>
+        <p class="text-[11px] text-stone-500 mt-2">
+          <strong>Tip para entregar a un cliente:</strong> después de guardar la conexión aquí, haz clic una sola vez en <strong>Descargar HTML</strong> y sube ese archivo a GitHub. Desde ese momento, el cliente solo entra a <code>/admin</code>, edita y toca <strong>Guardar y Publicar</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast de notificación -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 bg-ebony text-white text-xs font-medium px-4 py-3 rounded-lg shadow-xl border border-amberwood/50 flex items-center gap-2.5 hidden">
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle" class="lucide lucide-check-circle w-4 h-4 text-amberwood"><path d="M21.801 10A10 10 0 1 1 17 3.335"></path><path d="m9 11 3 3L22 4"></path></svg>
@@ -3942,6 +4012,95 @@ index
     };
 
     const DEFAULT_BAKED_AT = 1796600000000;
+    const DEFAULT_CLOUD_CONFIG = {
+      supabaseUrl: "",
+      supabaseKey: "",
+      siteId: "guitarras_casas"
+    };
+
+    function getCloudConfig() {
+      let lsCfg = null;
+      try {
+        const raw = localStorage.getItem("casas_cloud_config_v1");
+        if (raw) lsCfg = JSON.parse(raw);
+      } catch (e) {}
+      const bakedCfg = (window.__CASAS_BAKED__ && window.__CASAS_BAKED__.cloud) || null;
+      const base = (lsCfg && lsCfg.supabaseUrl && lsCfg.supabaseKey)
+        ? lsCfg
+        : ((bakedCfg && bakedCfg.supabaseUrl && bakedCfg.supabaseKey) ? bakedCfg : DEFAULT_CLOUD_CONFIG);
+      return {
+        supabaseUrl: String(base.supabaseUrl || "").trim().replace(/\/+$/, ""),
+        supabaseKey: String(base.supabaseKey || "").trim(),
+        siteId: String(base.siteId || "guitarras_casas").trim() || "guitarras_casas"
+      };
+    }
+
+    function saveCloudConfig(cfg) {
+      const clean = {
+        supabaseUrl: String(cfg.supabaseUrl || "").trim().replace(/\/+$/, ""),
+        supabaseKey: String(cfg.supabaseKey || "").trim(),
+        siteId: String(cfg.siteId || "guitarras_casas").trim() || "guitarras_casas"
+      };
+      try {
+        localStorage.setItem("casas_cloud_config_v1", JSON.stringify(clean));
+      } catch (e) {}
+      return clean;
+    }
+
+    function isCloudConfigured(cfg) {
+      const c = cfg || getCloudConfig();
+      return Boolean(c.supabaseUrl && c.supabaseKey && c.siteId);
+    }
+
+    async function fetchCloudSiteData(cfgOverride) {
+      const cfg = cfgOverride || getCloudConfig();
+      if (!isCloudConfigured(cfg)) return null;
+      const endpoint = `${cfg.supabaseUrl}/rest/v1/site_configs?id=eq.${encodeURIComponent(cfg.siteId)}&select=data,updated_at`;
+      const res = await fetch(endpoint, {
+        method: "GET",
+        cache: "no-store",
+        headers: {
+          "apikey": cfg.supabaseKey,
+          "Authorization": `Bearer ${cfg.supabaseKey}`,
+          "Accept": "application/json"
+        }
+      });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        throw new Error(errText || `HTTP ${res.status}`);
+      }
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows.length > 0 && rows[0].data) {
+        return rows[0].data;
+      }
+      return null;
+    }
+
+    async function pushCloudSiteData(payload, cfgOverride) {
+      const cfg = cfgOverride || getCloudConfig();
+      if (!isCloudConfigured(cfg)) throw new Error("Nube no configurada");
+      const endpoint = `${cfg.supabaseUrl}/rest/v1/site_configs?on_conflict=id`;
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "apikey": cfg.supabaseKey,
+          "Authorization": `Bearer ${cfg.supabaseKey}`,
+          "Content-Type": "application/json",
+          "Prefer": "resolution=merge-duplicates,return=minimal"
+        },
+        body: JSON.stringify({
+          id: cfg.siteId,
+          data: payload,
+          updated_at: new Date().toISOString()
+        })
+      });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        throw new Error(errText || `HTTP ${res.status}`);
+      }
+      return true;
+    }
+
     function getCurrentBakedAt() {
       return (window.__CASAS_BAKED__ && Number(window.__CASAS_BAKED__.bakedAt)) || DEFAULT_BAKED_AT;
     }
@@ -4012,13 +4171,24 @@ index
       });
     }
 
+    function rerenderAllSections() {
+      renderCategories();
+      renderHero();
+      renderCatalog();
+      renderCustomShop();
+      renderReviews();
+      if (typeof updateFilterTabsUI === "function") updateFilterTabsUI();
+    }
+
     async function loadPersistedSiteData() {
       const bakedAt = getCurrentBakedAt();
+      let localSavedAt = bakedAt;
       let applied = false;
       try {
         const idbData = await idbLoadSiteData();
         if (idbData && Number(idbData.savedAt || 0) > bakedAt) {
           applySiteDataObject(idbData);
+          localSavedAt = Number(idbData.savedAt || 0);
           applied = true;
         }
       } catch (e) {}
@@ -4030,6 +4200,7 @@ index
             const lsData = JSON.parse(raw);
             if (lsData && Number(lsData.savedAt || 0) > bakedAt) {
               applySiteDataObject(lsData);
+              localSavedAt = Number(lsData.savedAt || 0);
               applied = true;
             } else {
               localStorage.removeItem("casas_site_data_v1");
@@ -4039,11 +4210,20 @@ index
       }
 
       if (applied) {
-        renderCategories();
-        renderHero();
-        renderCatalog();
-        renderCustomShop();
-        renderReviews();
+        rerenderAllSections();
+      }
+
+      if (isCloudConfigured()) {
+        try {
+          const cloudData = await fetchCloudSiteData();
+          if (cloudData && Number(cloudData.savedAt || 0) >= localSavedAt) {
+            applySiteDataObject(cloudData);
+            try { await idbSaveSiteData(cloudData); } catch (e) {}
+            rerenderAllSections();
+          }
+        } catch (e) {
+          console.warn("No se pudo sincronizar desde la nube:", e);
+        }
       }
     }
 
@@ -4055,9 +4235,9 @@ index
       return texts;
     }
 
-    async function saveSiteDataLocal() {
+    function buildSitePayload() {
       const wImg = document.getElementById("workshop-img");
-      const payload = {
+      return {
         savedAt: Date.now(),
         categories: CATEGORIES,
         guitars: GUITARS,
@@ -4066,8 +4246,13 @@ index
         reviews: REVIEWS,
         workshopImage: WORKSHOP_IMAGE || (wImg ? wImg.src : ""),
         texts: collectEditableTexts(),
-        adminPass: ADMIN_PASS
+        adminPass: ADMIN_PASS,
+        cloud: getCloudConfig()
       };
+    }
+
+    async function saveSiteDataLocal() {
+      const payload = buildSitePayload();
       let saved = false;
       try {
         await idbSaveSiteData(payload);
@@ -4077,7 +4262,20 @@ index
         localStorage.setItem("casas_site_data_v1", JSON.stringify(payload));
         saved = true;
       } catch (e) {}
-      showToast(saved ? "Cambios guardados en este navegador" : "No se pudo guardar localmente. Usa 'Descargar HTML'.");
+
+      if (isCloudConfigured()) {
+        showToast("Publicando cambios en la nube...");
+        try {
+          await pushCloudSiteData(payload);
+          showToast("¡Cambios publicados en la nube para todos!");
+          return;
+        } catch (err) {
+          showToast("Guardado local, pero falló la nube: " + (err.message || "Error"));
+          return;
+        }
+      }
+
+      showToast(saved ? "Guardado local (configura 'Nube' para publicar en vivo)" : "No se pudo guardar localmente. Usa 'Descargar HTML'.");
     }
 
     function checkAdminRoute() {
@@ -4952,6 +5150,7 @@ index
       clone.querySelector("#admin-reviews-modal")?.classList.add("hidden");
       clone.querySelector("#photo-lightbox-modal")?.classList.add("hidden");
       clone.querySelector("#admin-pass-modal")?.classList.add("hidden");
+      clone.querySelector("#admin-cloud-modal")?.classList.add("hidden");
       clone.querySelector("#product-modal")?.classList.add("hidden");
       clone.querySelector("#wishlist-drawer")?.classList.add("hidden");
       clone.querySelector("#toast")?.classList.add("hidden");
@@ -5179,6 +5378,77 @@ index
 
       document.getElementById("admin-save-local-btn").addEventListener("click", saveSiteDataLocal);
       document.getElementById("admin-export-html-btn").addEventListener("click", exportUpdatedHtmlFile);
+
+      // Modal Nube (Supabase)
+      const cloudModal = document.getElementById("admin-cloud-modal");
+      const cloudStatus = document.getElementById("admin-cloud-status");
+      function setCloudStatus(msg, ok) {
+        cloudStatus.textContent = msg;
+        cloudStatus.className = ok
+          ? "p-3 rounded-lg text-xs bg-emerald-50 border border-emerald-200 text-emerald-900"
+          : "p-3 rounded-lg text-xs bg-rose-50 border border-rose-200 text-rose-900";
+        cloudStatus.classList.remove("hidden");
+      }
+
+      document.getElementById("admin-open-cloud-btn").addEventListener("click", () => {
+        const cfg = getCloudConfig();
+        document.getElementById("cloud-supabase-url").value = cfg.supabaseUrl;
+        document.getElementById("cloud-supabase-key").value = cfg.supabaseKey;
+        document.getElementById("cloud-site-id").value = cfg.siteId;
+        cloudStatus.classList.add("hidden");
+        cloudModal.classList.remove("hidden");
+      });
+      document.getElementById("admin-cloud-close").addEventListener("click", () => {
+        cloudModal.classList.add("hidden");
+      });
+      document.getElementById("admin-cloud-copy-sql").addEventListener("click", () => {
+        const sql = document.getElementById("admin-cloud-sql").textContent;
+        navigator.clipboard?.writeText(sql).then(() => showToast("SQL copiado al portapapeles")).catch(() => {});
+      });
+      document.getElementById("admin-cloud-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const cfg = saveCloudConfig({
+          supabaseUrl: document.getElementById("cloud-supabase-url").value,
+          supabaseKey: document.getElementById("cloud-supabase-key").value,
+          siteId: document.getElementById("cloud-site-id").value
+        });
+        if (!isCloudConfigured(cfg)) {
+          setCloudStatus("Completa la URL y la Anon Key de Supabase.", false);
+          return;
+        }
+        try {
+          const existing = await fetchCloudSiteData(cfg);
+          setCloudStatus(
+            existing
+              ? "¡Conexión exitosa! Ya hay datos publicados en la nube para este sitio."
+              : "¡Conexión exitosa! La tabla está lista. Ahora haz clic en 'Subir Datos Actuales a la Nube'.",
+            true
+          );
+          showToast("Supabase conectado correctamente");
+        } catch (err) {
+          setCloudStatus("Error al conectar: " + (err.message || "Verifica la URL, Key y que hayas ejecutado el SQL."), false);
+        }
+      });
+      document.getElementById("admin-cloud-push-btn").addEventListener("click", async () => {
+        const cfg = saveCloudConfig({
+          supabaseUrl: document.getElementById("cloud-supabase-url").value,
+          supabaseKey: document.getElementById("cloud-supabase-key").value,
+          siteId: document.getElementById("cloud-site-id").value
+        });
+        if (!isCloudConfigured(cfg)) {
+          setCloudStatus("Primero ingresa la URL y la Anon Key de Supabase.", false);
+          return;
+        }
+        try {
+          const payload = buildSitePayload();
+          await pushCloudSiteData(payload, cfg);
+          try { await idbSaveSiteData(payload); } catch (e) {}
+          setCloudStatus("¡Listo! Todos los textos, guitarras, fotos y configuraciones ya están en la nube.", true);
+          showToast("Datos publicados en la nube");
+        } catch (err) {
+          setCloudStatus("No se pudo subir: " + (err.message || "Revisa el SQL y las credenciales."), false);
+        }
+      });
 
       document.getElementById("admin-password-btn").addEventListener("click", () => {
         document.getElementById("admin-pass-modal").classList.remove("hidden");
